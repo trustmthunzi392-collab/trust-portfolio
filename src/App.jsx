@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import {
   House,
@@ -64,6 +63,18 @@ const certificates = [
     name: 'Data Tools',
     file: 'Data Tools.pdf',
     category: 'Data & Technology',
+  },
+  {
+    name: 'Black Belt Support Stage 1',
+    file: 'Black Belt Support Stage 1.pdf',
+    category: 'Cisco Black Belt Academy',
+    date: 'Completed November 2026 · Issued 9 December 2026',
+  },
+  {
+    name: 'Black Belt SDA Support Stage 2',
+    file: 'Black Belt Support Stage 2.pdf',
+    category: 'Cisco Black Belt Academy',
+    date: 'Completed October 2025 · Issued 8 December 2026',
   },
 ]
 
@@ -291,7 +302,7 @@ function App() {
                         : 'bg-indigo-500/10 text-indigo-500 group-hover:bg-indigo-500 group-hover:text-white'
                     }`}
                   >
-                    1
+                    2
                   </span>
                 )}
               </button>
@@ -493,9 +504,9 @@ function App() {
 
             <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {[
-                { number: '01', label: 'Professional experience' },
+                { number: '02', label: 'Professional experiences' },
                 { number: '01', label: 'Featured portfolio project' },
-                { number: '05', label: 'Certificates to showcase' },
+                { number: '07', label: 'Certificates to showcase' },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -583,9 +594,152 @@ function App() {
             <SectionHeading
               eyebrow="Professional experience"
               title="Experience that shaped me"
-              description="My experience supporting other students and helping them build confidence with information technology."
+              description="My professional experience across a structured IT internship programme and peer-assisted learning."
             />
 
+            {/* Current internship */}
+            <article className={`${cardClasses} relative mb-6 p-6 sm:p-8`}>
+              <div className="flex flex-col gap-6 sm:flex-row">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/20 transition-all duration-300 hover:scale-110 hover:rotate-3 hover:shadow-indigo-500/40">
+                  <BriefcaseBusiness size={21} />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-col justify-between gap-3 sm:flex-row">
+                    <div>
+                      <p className="text-sm font-semibold text-indigo-500">
+                        Sourceworx
+                      </p>
+                      <h3 className="mt-1 text-xl font-bold transition-colors duration-300 hover:text-indigo-500 sm:text-2xl">
+                        IT Intern — Rotational Programme
+                      </h3>
+                    </div>
+
+                    <span className="inline-flex h-fit shrink-0 items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                      <CalendarDays size={14} />
+                      Nov 2026 – Present
+                    </span>
+                  </div>
+
+                  <p className={`mt-5 leading-8 ${mutedText}`}>
+                    Participating in a structured 12-month internship at
+                    Sourceworx, rotating through three IT departments. Each
+                    department placement runs for four months, providing
+                    exposure to different areas of the technology environment.
+                  </p>
+
+                  <h4 className="mt-7 font-semibold">
+                    Internship rotation plan
+                  </h4>
+
+                  <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                    {[
+                      {
+                        number: '01',
+                        department: 'NMS — Service Desk',
+                        period: 'First 4 months · Current rotation',
+                        detail:
+                          'Building practical experience with service desk operations, Ivanti ticket workflows, incident monitoring, and networking support.',
+                        current: true,
+                      },
+                      {
+                        number: '02',
+                        department: 'Cybersecurity',
+                        period: 'Next 4 months · Upcoming',
+                        detail:
+                          'A planned rotation to gain practical exposure to cybersecurity operations and security practices.',
+                        current: false,
+                      },
+                      {
+                        number: '03',
+                        department: 'Software Development',
+                        period: 'Final 4 months · Upcoming',
+                        detail:
+                          'A planned rotation focused on software development practices and application-related work.',
+                        current: false,
+                      },
+                    ].map((rotation) => (
+                      <div
+                        key={rotation.number}
+                        className={`rounded-xl border p-4 ${
+                          rotation.current
+                            ? 'border-indigo-400/50 bg-indigo-500/10'
+                            : 'border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.03]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-bold tracking-wider text-indigo-500">
+                            ROTATION {rotation.number}
+                          </span>
+                          {rotation.current && (
+                            <span className="rounded-full bg-emerald-500/10 px-2 py-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                              CURRENT
+                            </span>
+                          )}
+                        </div>
+                        <h5 className="mt-3 font-semibold">
+                          {rotation.department}
+                        </h5>
+                        <p className={`mt-2 text-xs font-medium ${mutedText}`}>
+                          {rotation.period}
+                        </p>
+                        <p className={`mt-3 text-sm leading-6 ${mutedText}`}>
+                          {rotation.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <h4 className="mt-7 font-semibold">
+                    Current learning and development
+                  </h4>
+
+                  <ul className={`mt-4 space-y-3 ${mutedText}`}>
+                    {[
+                      'Learning to manage service desk incidents using the Ivanti platform, including accepting, monitoring, updating, and completing tickets under guidance.',
+                      'Developing an understanding of incident management, ticket workflows, and pending requests within the NMS environment.',
+                      'Gaining exposure to networking support and troubleshooting processes.',
+                      'Taking part in Cisco networking training, including Catalyst Center and Software-Defined Access (SDA) learning activities.',
+                      'Strengthening technical communication, documentation, and problem-solving skills in a professional IT environment.',
+                    ].map((responsibility) => (
+                      <li
+                        key={responsibility}
+                        className="group flex items-start gap-3 leading-7 transition-transform duration-300 hover:translate-x-1"
+                      >
+                        <Check
+                          size={18}
+                          className="mt-1 shrink-0 text-indigo-500 transition-transform duration-300 group-hover:scale-125 group-hover:text-violet-500"
+                        />
+                        <span className="transition-colors duration-300 group-hover:text-indigo-500 dark:group-hover:text-indigo-300">
+                          {responsibility}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-7 flex flex-wrap gap-2">
+                    {[
+                      'IT Service Management',
+                      'Ivanti Service Desk',
+                      'Incident Management',
+                      'Networking',
+                      'Cisco SDA',
+                      'Cybersecurity Rotation',
+                      'Software Development Rotation',
+                    ].map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-1 hover:border-indigo-400 hover:bg-indigo-500 hover:text-white hover:shadow-md hover:shadow-indigo-500/20 dark:border-white/10"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            {/* Previous experience */}
             <article className={`${cardClasses} relative p-6 sm:p-8`}>
               <div className="flex flex-col gap-6 sm:flex-row">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/20 transition-all duration-300 hover:scale-110 hover:rotate-3 hover:shadow-indigo-500/40">
@@ -883,7 +1037,7 @@ function App() {
 
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="/Trust-Sibuyi-CV.pdf"
+                  href="/Trust_Sibuyi_CV.pdf"
                   target="_blank"
                   rel="noreferrer"
                   className={secondaryButton}
@@ -893,8 +1047,8 @@ function App() {
                 </a>
 
                 <a
-                  href="/Trust-Sibuyi-CV.pdf"
-                  download="Trust-Sibuyi-CV.pdf"
+                  href="/Trust_Sibuyi_CV.pdf"
+                  download="Trust_Sibuyi_CV.pdf"
                   className={primaryButton}
                 >
                   <Download size={17} />
@@ -914,7 +1068,7 @@ function App() {
             <SectionHeading
               eyebrow="Certificates"
               title="Learning beyond the classroom"
-              description="Certificates covering data, analytics, and cybersecurity. Open or download each PDF."
+              description="Professional learning across data, analytics, cybersecurity, and Cisco networking support. View or download each certificate."
             />
 
             <div className="grid gap-5 sm:grid-cols-2">
@@ -924,7 +1078,7 @@ function App() {
                 return (
                   <article
                     key={certificate.file}
-                    className={`${cardClasses} group flex flex-col p-6`}
+                    className={`${cardClasses} group flex flex-col overflow-hidden p-6`}
                   >
                     <div className="flex items-start gap-4">
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-500 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:bg-gradient-to-br group-hover:from-indigo-600 group-hover:to-violet-600 group-hover:text-white group-hover:shadow-lg group-hover:shadow-indigo-500/30">
@@ -938,6 +1092,11 @@ function App() {
                         <p className={`mt-2 text-sm ${mutedText}`}>
                           {certificate.category}
                         </p>
+                        {certificate.date && (
+                          <p className={`mt-2 text-xs leading-5 ${mutedText}`}>
+                            {certificate.date}
+                          </p>
+                        )}
                       </div>
                     </div>
 
@@ -967,8 +1126,7 @@ function App() {
             </div>
 
             <p className={`mt-5 text-sm ${mutedText}`}>
-              Ensure each PDF is inside public/certificates with the
-              exact filename listed above.
+              Certificate files are stored in public/certificates. Open a certificate to view it, or use Download to save a copy.
             </p>
           </div>
         </section>
